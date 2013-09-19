@@ -1,3 +1,3 @@
 Welcome to the toolkit wiki!
 
-Preliminary instructions on how to configure a DLT node available [here](DLT-Install)
+Preliminary instructions on how to configure a DLT node available [here](https://github.com/datalogistics/toolkit/wiki/DLT-Install)
