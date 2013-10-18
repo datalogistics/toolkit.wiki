@@ -29,11 +29,11 @@ my_host> ibp_server -c /etc/ibp.cfg
 ```
 > vi /etc/periscope/blippd.conf
 
-Set ms_url and unis_url to http://dresci.incntre.iu.edu:8888
+Set unis_url and ms_url to http://dresci.incntre.iu.edu:8888
 Update the [IBP watcher] section to configure any specific process information for your host.
 
 Start BLiPP:
 > blippd &> /dev/null &
 ```
-```
 
+ * After a few minutes, the IBP depot service should be registered with UNIS.  A quick status check can be had at the this URL: http://dresci.incntre.iu.edu:8888/services?serviceType=ibp&limit=2
