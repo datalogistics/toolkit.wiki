@@ -21,3 +21,19 @@ my_host> yum install dlt
 ```
 my_host> ibp_server -c /etc/ibp.cfg
 ```
+
+### Running BLiPP to register depot status
+ * init script to be added
+ * Edit the following config file on the install host:
+
+```
+> vi /etc/periscope/blippd.conf
+
+Set ms_url and unis_url to http://dresci.incntre.iu.edu:8888
+Update the [IBP watcher] section to configure any specific process information for your host.
+
+Start BLiPP:
+> blippd &> /dev/null &
+```
+```
+
