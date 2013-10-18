@@ -29,7 +29,8 @@ my_host> ibp_server -c /etc/ibp.cfg
 ```
 > vi /etc/periscope/blippd.conf
 
-Set unis_url and ms_url to http://dresci.incntre.iu.edu:8888
+Set 'unis_url' and 'ms_url' to http://dresci.incntre.iu.edu:8888
+Edit 'service_accesspoint' to match your host.
 Update the [IBP watcher] section to configure any specific process information for your host.
 
 Start BLiPP:
