@@ -14,6 +14,21 @@ my_host> yum install dlt
 ```
 
 ### Running an IBP server
+#### Configure ibp.cfg
+ * If you do not have ibp.cfg configured, it would be easy to do with auto configuration tool given below. If you already have a valid cfg file, then you will need to add unis related configurations into that. Make sure ibp_server version that you are using supports unis registration (todo: how do we verify that?)
+```
+[unis]
+name = IBP Server
+type = ibp_server
+endpoint = https://dlt.incntre.iu.edu:9000
+protocol_name= ibp
+registration_interval = 120
+publicip = <your_machine_ip>
+publicport = <ibp_port>
+use_ssl = 1
+client_certfile=/var/ssl/dlt-client.pem
+client_keyfile=/var/ssl/dlt-client.key
+```
  * Download [ibp configure utility](https://github.com/datalogistics/ibp_server/blob/master/misc/ibp_configure.py).
  * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and pem from us (Amey/Ezra). [TODO: Need to uploaded secure location)
 ```
