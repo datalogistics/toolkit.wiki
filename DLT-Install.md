@@ -14,27 +14,94 @@ my_host> yum install dlt
 ```
 
 ### Running an IBP server
-
- * init script to be added
- * IBP server configuration: [link](https://github.com/datalogistics/ibp_server/blob/master/README)
-
+ * Download [ibp configure utility](https://github.com/datalogistics/ibp_server/blob/master/misc/ibp_configure.py).
+ * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and pem from us (Amey/Ezra). [TODO: Need to uploaded secure location)
 ```
-my_host> ibp_server -c /etc/ibp.cfg
+# endpoint should start with https if ssl enabled at UNIS
+# otherwise should start with http
+UNIS_ENDPOINT = "https://dlt.incntre.iu.edu:9000"    
+UNIS_SSL_ENABLED = True
+UNIS_SSL_KEY = "/var/ssl/dlt-client.key"   # location of SSL key
+UNIS_SSL_CERT = "/var/ssl/dlt-client.pem"  # location of ssl certificate
+```
+
+ * Run the configuration utility with following options
+```
+my_host>  ./ibp_configure.py --public_ip <public_ip> --root <path where ibp_server binaries are installed> --resource <path where resources for ibp_server are to be created> -u --sleep 0
+```
+ * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
+ * Start ibp_server
+```
+my_host> ibp_server -d /etc/ibp.cfg
+```
+ * Check log that it has started correctly by checking log at /var/log/ibp-server.log
+ * Alternatively you can check ibp_server stats using get_version command
+```
+my_host> get_version <interface_name> <port_number>
 ```
 
 ### Running BLiPP to register depot status
- * init script to be added
- * Edit the following config file on the install host:
-
+ * Install BLiPP from rpm. (todo: add steps)
+ * Create /etc/periscope/blipp_default.json as follows; Replace IBP_SERVER_IP & IBP_SERVER_PORT with appropriate values.
 ```
-> vi /etc/periscope/blippd.conf
-
-Set unis_url and ms_url to http://dresci.incntre.iu.edu:8888
-Update the [IBP watcher] section to configure any specific process information for your host.
-In particular, edit service_accesspoint to match your host.
-
-Start BLiPP:
-> blippd &> /dev/null &
+{
+    "status": "ON",
+    "serviceType": "ps:tools:blipp",
+    "name": "blipp",
+    "ttl": 100000,
+    "location":{"institution": "DLT"},
+    "description": "BLiPP running on for DLT IBP Server",
+    "properties": {
+	"configurations": {
+	    "unis_url":"https://dlt.incntre.iu.edu:9000",
+	    "use_ssl": true,
+            "ssl_cert": "/var/ssl/dlt-client.pem",
+            "ssl_key": "/var/ssl/dlt-client.key",
+	    "ssl_cafile": "",
+	    "probe_defaults":
+	    {"collection_schedule":"builtins.simple",
+	     "schedule_params": {"every": 2},
+	     "reporting_params": 8,
+	     "collection_size":10000000,
+	     "collection_ttl":1500000,
+	     "ms_url": "https://dlt.incntre.iu.edu:9001"
+	    },
+	    "probes":{
+		"cpu":{
+		    "probe_module": "cpu",
+		    "kwargs":{"proc_dir":"/proc"}
+		},
+		"net":{
+		    "probe_module": "net",
+		    "kwargs":{"unis_url": "https://dlt.incntre.iu.edu:9000"}
+		},
+		"mem": {
+		    "probe_module": "mem",
+		    "kwargs":{}
+		},
+                "ibp_cmd_line_prob": {
+                    "probe_module": "cmd_line_probe",
+                    "command": "get_version IBP_SERVER_IP IBP_SERVER_PORT",
+                    "regex": "Total resources.*Used:\\s+(?P<used>\\d+).*Free:\\s+(?P<free>\\d+).*",
+                    "eventTypes": {"used": "ps:tools:blipp:ibp_server:resource:usage:used",
+                        "free": "ps:tools:blipp:ibp_server:resource:usage:free"}
+                }
+	    }
+	},
+	"summary": {
+	    "metadata": []
+	}
+    }
+}
 ```
 
- * After a few minutes, the IBP depot service should be registered with UNIS.  A quick status check can be had at the this URL: http://dresci.incntre.iu.edu:8888/services?serviceType=ibp&limit=2
+ * Start BLiPP:
+```
+my_host> sudo blippd -c /etc/periscope/blipp_default.json &>/tmp/blipp.log &
+```
+ * Check that BLiPP has started correctly.
+```
+my_host> tail -f /tmp/blipp.log
+```
+
+ * After a few minutes, the IBP depot service should be registered with UNIS and should appear on [monitor node](http://dlt.incntre.iu.edu/monitor/).
