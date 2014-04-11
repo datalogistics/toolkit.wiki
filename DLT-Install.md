@@ -40,7 +40,7 @@ use_ssl = 1
 client_certfile=/var/ssl/dlt-client.pem
 client_keyfile=/var/ssl/dlt-client.key
 ```
- * Download [ibp configure utility](https://github.com/datalogistics/ibp_server/blob/master/misc/ibp_configure.py).
+ * Download [ibp configure utility](https://raw.githubusercontent.com/datalogistics/ibp_server/master/misc/ibp_configure.py).
  * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and pem from us (Amey/Ezra). [TODO: Need to uploaded secure location)
 ```
 # endpoint should start with https if ssl enabled at UNIS
