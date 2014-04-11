@@ -51,8 +51,8 @@ my_host>  ./ibp_configure.py --public_ip <public_ip> --root <path where ibp_serv
 ```
 my_host> ibp_server -d /etc/ibp.cfg
 ```
- * Check log that it has started correctly by checking log at /var/log/ibp-server.log
- * Alternatively you can check ibp_server stats using get_version command
+ * Check log that it has started correctly by checking log at /var/log/ibp-server.log. Check that there is no unis registration error reported.
+ * You can check ibp_server stats using get_version command
 ```
 my_host> get_version <interface_name> <port_number>
 ```
