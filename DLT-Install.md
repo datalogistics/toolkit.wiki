@@ -58,7 +58,7 @@ my_host> get_version <interface_name> <port_number>
 ```
 
 ### Running BLiPP to register depot status
- * Install BLiPP from rpm. (todo: add steps)
+ * Install BLiPP from https://github.com/periscope-ps/blipp/archive/master.zip. (rpm is yet to updated)
  * Create /etc/periscope/blipp_default.json as follows; Replace IBP_SERVER_IP & IBP_SERVER_PORT with appropriate values.
 ```
 {
