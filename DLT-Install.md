@@ -45,6 +45,7 @@ UNIS_SSL_CERT = "/var/ssl/dlt-client.pem"  # location of ssl certificate
 my_host>  ./ibp_configure.py --public_ip <public_ip> --root <path where ibp_server binaries are installed> --resource <path where resources for ibp_server are to be created> -u --sleep 0
 ```
  * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
+
 #### Start the server
  * Start ibp_server
 ```
