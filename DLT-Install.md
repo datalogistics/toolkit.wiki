@@ -13,7 +13,18 @@ my_host> wget http://damsl.cs.indiana.edu/yum/RPM-GPG-KEY-EPEL-6
 my_host> yum install dlt
 ```
 
-### Running an IBP server
+### Update repository
+In case you already have this repository installed, make sure that your repository cache is up to date.
+```
+my_host> yum clean all
+my_host> yum check-update
+```
+
+### IBP server
+#### Installing ibp server
+```
+my_host> yum install accre-ibp-server
+```
 #### Configure ibp.cfg
  * If you do not have ibp.cfg configured, it would be easy to do with auto configuration tool given below. If you already have a valid cfg file, then you will need to add unis related configurations into that. Make sure ibp_server version that you are using supports unis registration (todo: how do we verify that?)
 ```
@@ -58,7 +69,10 @@ my_host> get_version <interface_name> <port_number>
 ```
 
 ### Running BLiPP to register depot status
- * Install BLiPP from https://github.com/periscope-ps/blipp/archive/master.zip. (rpm is yet to updated)
+ * Install BLiPP from rpm.
+```
+my_host> yum install blipp
+```
  * Create /etc/periscope/blipp_default.json as follows; Replace IBP_SERVER_IP & IBP_SERVER_PORT with appropriate values.
 ```
 {
