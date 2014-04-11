@@ -41,6 +41,14 @@ client_certfile=/var/ssl/dlt-client.pem
 client_keyfile=/var/ssl/dlt-client.key
 ```
  * Download [ibp configure utility](https://raw.githubusercontent.com/datalogistics/ibp_server/master/misc/ibp_configure.py).
+ * Make is executable
+```
+my_host> mychmod +x ibp_configure.py 
+```
+ * Install dependency. (todo: add it in rpm)
+```
+my_host> yum install python-argparse
+```
  * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and pem from us (Amey/Ezra). [TODO: Need to uploaded secure location)
 ```
 # endpoint should start with https if ssl enabled at UNIS
