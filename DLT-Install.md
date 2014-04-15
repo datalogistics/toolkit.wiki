@@ -37,7 +37,7 @@ registration_interval = 120
 publicip = <your_machine_ip>
 publicport = <ibp_port>
 use_ssl = 1
-client_certfile=/var/ssl/dlt-client.pem
+client_certfile=/var/ssl/dlt-client.crt
 client_keyfile=/var/ssl/dlt-client.key
 ```
  * Download [ibp configure utility](https://raw.githubusercontent.com/datalogistics/ibp_server/master/misc/ibp_configure.py).
@@ -49,14 +49,14 @@ my_host> mychmod +x ibp_configure.py
 ```
 my_host> yum install python-argparse
 ```
- * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and pem from us (Amey/Ezra). [TODO: Need to uploaded secure location)
+ * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and crt from us (Amey/Ezra). [TODO: Need to uploaded secure location)
 ```
 # endpoint should start with https if ssl enabled at UNIS
 # otherwise should start with http
 UNIS_ENDPOINT = "https://dlt.incntre.iu.edu:9000"    
 UNIS_SSL_ENABLED = True
 UNIS_SSL_KEY = "/var/ssl/dlt-client.key"   # location of SSL key
-UNIS_SSL_CERT = "/var/ssl/dlt-client.pem"  # location of ssl certificate
+UNIS_SSL_CERT = "/var/ssl/dlt-client.crt"  # location of ssl certificate
 ```
 
  * Run the configuration utility with following options
@@ -94,7 +94,7 @@ my_host> yum install blipp
 	"configurations": {
 	    "unis_url":"https://dlt.incntre.iu.edu:9000",
 	    "use_ssl": true,
-            "ssl_cert": "/var/ssl/dlt-client.pem",
+            "ssl_cert": "/var/ssl/dlt-client.crt",
             "ssl_key": "/var/ssl/dlt-client.key",
 	    "ssl_cafile": "",
 	    "probe_defaults":
