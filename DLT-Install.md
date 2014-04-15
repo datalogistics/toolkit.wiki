@@ -144,3 +144,10 @@ my_host> tail -f /tmp/blipp.log
 ```
 
  * After a few minutes, the IBP depot service should be registered with UNIS and should appear on [monitor node](http://dlt.incntre.iu.edu/monitor/).
+
+### UNIS
+#### Installation and configuration
+Refer [Installation & configuration guide] (https://github.com/periscope-ps/unis/blob/master/README.org). Refer [SSL configuration tutorial](https://github.com/periscope-ps/unis/wiki/How-to-create-test-certificates-for-ssl-enabled-UNIS) to enable SSL on UNIS.
+#### Access SSL enabled UNIS
+In order to access UNIS when protected by SSL, you need to install UNIS CA generated client certificate. Most of the modern browser, now, understand PKCS format. Obtain dlt-client.pfx file from dlt mailing list and import in your browser. Now try to access https://dlt.incntre.iu.edu:9000/
+
