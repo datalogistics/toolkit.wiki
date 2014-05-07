@@ -23,7 +23,7 @@ my_host> yum check-update
 ### IBP server
 #### Installing ibp server
 ```
-my_host> yum install accre-ibp-server
+my_host> yum install accre-ibp-server-phoebus
 ```
 #### Configure ibp.cfg
  * If you do not have ibp.cfg configured, it would be easy to do with auto configuration tool given below. If you already have a valid cfg file, then you will need to add unis related configurations into that. Make sure ibp_server version that you are using supports unis registration (todo: how do we verify that?)
