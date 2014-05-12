@@ -19,7 +19,7 @@ We have kept DMS (data manager service) and lbone-lite at dlt.incntre.iu.edu.  S
 Lors-upload
 ---------------------------------------------------------------------
 Syntax:  lors_upload --lbone-host=<lbone_host> -f <file_to_be_uploaded> <options>
-Example: lors_upload --lbone-host=dlt.incntre.iu.edu -f /home/amey/gcf-2.5.tar.gz.xnd -n -V 1
+Example: lors_upload --lbone-host=dlt.incntre.iu.edu -f /home/amey/gcf-2.5.tar.gz -n -V 1
 Note:    Do not forget -n option. Basically that ignores all kinds of encryption while uploading the file. This is not strictly necessary if you have encryption settings ~/.xndrc.
 ```
 ```
