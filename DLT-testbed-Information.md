@@ -11,7 +11,7 @@ Note: Above step is not strictly necessary but that is how I have tested it.
 
 ### Depots:
 1. 6 depots at Boston geni aggregate containing latest ibp_server code (this might go down if geni resources expire. In that case, we need to allocate new resources)
-2. 1 dedicated depot at dresci.incentre.iu.edu (default ibp port)
+2. 1 dedicated depot at dresci.incntre.iu.edu (default ibp port)
 
 ### Lors-tools support
 We have kept DMS (data manager service) and lbone-lite at dlt.incntre.iu.edu.  So lors-upload and lors-download can be used to interact with it. 
