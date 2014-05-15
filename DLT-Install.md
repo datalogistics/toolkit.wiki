@@ -16,8 +16,8 @@ my_host> wget http://www.data-logistics.org/yum/damsl-centos-6.repo
 my_host> wget http://www.data-logistics.org/yum/epel-6.repo
 
 my_host> cd /etc/pki/rpm-gpg
-my_host> wget http://damsl.cs.indiana.edu/yum/RPM-GPG-KEY-damsl-6
-my_host> wget http://damsl.cs.indiana.edu/yum/RPM-GPG-KEY-EPEL-6
+my_host> wget http://www.data-logistics.org/yum/RPM-GPG-KEY-damsl-6
+my_host> wget http://www.data-logistics.org/yum/RPM-GPG-KEY-EPEL-6
 
 Install the DLT packages:
 my_host> yum install dlt
@@ -160,4 +160,3 @@ my_host> tail -f /tmp/blipp.log
 Refer [Installation & configuration guide] (https://github.com/periscope-ps/unis/blob/master/README.org). Refer [SSL configuration tutorial](https://github.com/periscope-ps/unis/wiki/How-to-create-test-certificates-for-ssl-enabled-UNIS) to enable SSL on UNIS.
 #### Access SSL enabled UNIS
 In order to access UNIS when protected by SSL, you need to install UNIS CA generated client certificate. Most of the modern browser, now, understand PKCS format. Obtain dlt-client.pfx file from dlt mailing list and import in your browser. Now try to access https://dlt.incntre.iu.edu:9000/
-
