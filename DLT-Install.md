@@ -48,7 +48,7 @@ my_host> yum install accre-ibp-server
 ```
 my_host> /etc/init.d/ibp-server start
 or
-my_host> service ibs-server start
+my_host> service ibp-server start
 ```
 
  * The ibp_server RPM comes with a configuration script that can create depot resources and install an initial ibp.cfg:
