@@ -62,7 +62,7 @@ my_host> ibp_configure.py --help
   * Log messages will be written to /var/log/ibp_server.log
 
  * See the script usage output for more details
- * In addition, the ibp_configure.py script can be edited to create a more custom configuration.
+ * In addition, the ibp_configure.py script, as well as the ibp.cfg file, can be edited directly to create a more custom configuration.
  * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
 
 
