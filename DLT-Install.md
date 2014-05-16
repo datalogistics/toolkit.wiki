@@ -30,13 +30,65 @@ my_host> yum clean all
 my_host> yum check-update
 ```
 
+### DLT Meta Package
+ * To get all the packages in the DLT, run:
+```
+my_host> yum install dlt
+```
+ * This will install the IBP depot, Periscope monitoring, and Phoebus/XSP components.
+ * Individual component installation and configuration instructions are below.
+
 ### IBP server
 #### Installing ibp server
 ```
-my_host> yum install accre-ibp-server-phoebus
+my_host> yum install accre-ibp-server
 ```
 #### Configure ibp.cfg
- * If you do not have ibp.cfg configured, it would be easy to do with auto configuration tool given below. If you already have a valid cfg file, then you will need to add unis related configurations into that. Make sure ibp_server version that you are using supports unis registration (todo: how do we verify that?)
+ * If you have an existing configuration file, replace /etc/ibp.cfg and start the ibp_server:
+```
+my_host> /etc/init.d/ibp-server start
+or
+my_host> service ibs-server start
+```
+
+ * The ibp_server RPM comes with a configuration script that can create depot resources and install an initial ibp.cfg:
+```
+my_host> ibp_configure.py --help
+```
+
+ * Run without any arguments, the script will configure the depot as follows:
+  * DBs will be installed in /tmp/ibp_resources
+  * Max advertised storage size will be 8GB
+  * Log messages will be written to /var/log/ibp_server.log
+
+ * See the script usage output for more details
+ * In addition, the ibp_configure.py script can be edited to create a more custom configuration.
+ * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
+
+
+## Verify running ibp_server
+ * Check log that it has started correctly by checking log at /var/log/ibp-server.log
+ * You can check ibp_server stats using get_version command
+```
+my_host> get_version <interface_IP> <port_number>
+```
+
+### Configuring your depot to register with UNIS
+
+ * The ibp_server may register to a global UNIS instance so we can track and advertise running depots.  The UNIS service is secured via SSL, so you will need to request a client certificate.
+ * Email <ezkissel@indiana.edu> for access to these certificates files.
+ * Once ready, edit the ibp_configure.py script to set appropriate values for the following variables. 
+
+# endpoint should start with https if ssl enabled at UNIS
+# otherwise should start with http
+UNIS_ENDPOINT = "https://dlt.incntre.iu.edu:9000"    
+UNIS_SSL_ENABLED = True
+UNIS_SSL_KEY = "/var/ssl/dlt-client.key"   # location of SSL key
+UNIS_SSL_CERT = "/var/ssl/dlt-client.crt"  # location of ssl certificate
+```
+
+ * Re-run ibp_configure.py to update ibp.cfg and restart the service.
+ * Alternatively, the UNIS configuration section can be copied into an existing ibp.cfg with appropriate values:
 ```
 [unis]
 name = IBP Server
@@ -50,48 +102,13 @@ use_ssl = 1
 client_certfile=/var/ssl/dlt-client.crt
 client_keyfile=/var/ssl/dlt-client.key
 ```
- * Download [ibp configure utility](https://raw.githubusercontent.com/datalogistics/ibp_server/master/misc/ibp_configure.py).
- * Make is executable
-```
-my_host> mychmod +x ibp_configure.py 
-```
- * Install dependency. (todo: add it in rpm)
-```
-my_host> yum install python-argparse
-```
- * Edit the ibp_configure.py to set appropriate values for following variables. We keep dlt UNIS to be secure to avoid abuse. You need to obtain dlt-client.key and crt from us (Amey/Ezra). [TODO: Need to uploaded secure location)
-```
-# endpoint should start with https if ssl enabled at UNIS
-# otherwise should start with http
-UNIS_ENDPOINT = "https://dlt.incntre.iu.edu:9000"    
-UNIS_SSL_ENABLED = True
-UNIS_SSL_KEY = "/var/ssl/dlt-client.key"   # location of SSL key
-UNIS_SSL_CERT = "/var/ssl/dlt-client.crt"  # location of ssl certificate
-```
-
- * Run the configuration utility with following options
-```
-my_host>  ./ibp_configure.py --public_ip <public_ip> --root <path where ibp_server binaries are installed> --resource <path where resources for ibp_server are to be created> -u --sleep 0
-```
- * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
-
-#### Start the server
- * Start ibp_server
-```
-my_host> ibp_server -d /etc/ibp.cfg
-```
- * Check log that it has started correctly by checking log at /var/log/ibp-server.log. Check that there is no unis registration error reported.
- * You can check ibp_server stats using get_version command
-```
-my_host> get_version <interface_name> <port_number>
-```
 
 ### Running BLiPP to register depot status
- * Install BLiPP from rpm.
+ * Install BLiPP from repository.  This package is already available with the dlt install.
 ```
 my_host> yum install blipp
 ```
- * Create /etc/periscope/blipp_default.json as follows; Replace IBP_SERVER_IP & IBP_SERVER_PORT with appropriate values.
+ * Create /etc/periscope/blipp_default.json as follows and replace IBP_SERVER_IP & IBP_SERVER_PORT with appropriate values.
 ```
 {
     "status": "ON",
@@ -116,19 +133,11 @@ my_host> yum install blipp
 	     "ms_url": "https://dlt.incntre.iu.edu:9001"
 	    },
 	    "probes":{
-		"cpu":{
-		    "probe_module": "cpu",
-		    "kwargs":{"proc_dir":"/proc"}
-		},
 		"net":{
 		    "probe_module": "net",
 		    "kwargs":{"unis_url": "https://dlt.incntre.iu.edu:9000"}
 		},
-		"mem": {
-		    "probe_module": "mem",
-		    "kwargs":{}
-		},
-                "ibp_cmd_line_prob": {
+                "ibp_server": {
                     "probe_module": "cmd_line_probe",
                     "command": "get_version IBP_SERVER_IP IBP_SERVER_PORT",
                     "regex": "Total resources.*Used:\\s+(?P<used>\\d+).*Free:\\s+(?P<free>\\d+).*",
