@@ -66,7 +66,7 @@ my_host> ibp_configure.py --help
  * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
 
 
-## Verify running ibp_server
+**Verify running ibp_server**
  * Check log that it has started correctly by checking log at /var/log/ibp-server.log
  * You can check ibp_server stats using get_version command
 ```
@@ -78,7 +78,7 @@ my_host> get_version <interface_IP> <port_number>
  * The ibp_server may register to a global UNIS instance so we can track and advertise running depots.  The UNIS service is secured via SSL, so you will need to request a client certificate.
  * Email <ezkissel@indiana.edu> for access to these certificates files.
  * Once ready, edit the ibp_configure.py script to set appropriate values for the following variables. 
-
+```
 # endpoint should start with https if ssl enabled at UNIS
 # otherwise should start with http
 UNIS_ENDPOINT = "https://dlt.incntre.iu.edu:9000"    
