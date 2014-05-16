@@ -134,10 +134,10 @@ my_host> yum install blipp
 	     "ms_url": "https://dlt.incntre.iu.edu:9001"
 	    },
 	    "probes":{
-		"net":{
-		    "probe_module": "net",
-		    "kwargs":{"unis_url": "https://dlt.incntre.iu.edu:9000"}
-		},
+                "net":{
+                    "probe_module": "net",
+                    "kwargs":{"unis_url": "https://dlt.incntre.iu.edu:9000"}
+                 },
                 "ibp_server": {
                     "probe_module": "cmd_line_probe",
                     "command": "get_version IBP_SERVER_IP IBP_SERVER_PORT",
