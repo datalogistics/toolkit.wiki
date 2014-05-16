@@ -77,6 +77,7 @@ my_host> get_version <interface_IP> <port_number>
 
  * The ibp_server may register to a global UNIS instance so we can track and advertise running depots.  The UNIS service is secured via SSL, so you will need to request a client certificate.
  * Email <ezkissel@indiana.edu> for access to these certificates files.
+ * A UNIS instance for DLT is running at https://dlt.incntre.iu.edu:9000
  * Once ready, edit the ibp_configure.py script to set appropriate values for the following variables. 
 ```
 # endpoint should start with https if ssl enabled at UNIS
@@ -164,7 +165,7 @@ my_host> tail -f /tmp/blipp.log
 
  * After a few minutes, the IBP depot service should be registered with UNIS and should appear on [monitor node](http://dlt.incntre.iu.edu/monitor/).
 
-### UNIS
+### UNIS (optional for local installations)
 #### Installation and configuration
 Refer [Installation & configuration guide] (https://github.com/periscope-ps/unis/blob/master/README.org). Refer [SSL configuration tutorial](https://github.com/periscope-ps/unis/wiki/How-to-create-test-certificates-for-ssl-enabled-UNIS) to enable SSL on UNIS.
 #### Access SSL enabled UNIS
