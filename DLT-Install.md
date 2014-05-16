@@ -129,7 +129,7 @@ my_host> yum install blipp
 	    {"collection_schedule":"builtins.simple",
 	     "schedule_params": {"every": 2},
 	     "reporting_params": 8,
-	     "collection_size":10000000,
+	     "collection_size":100000,
 	     "collection_ttl":1500000,
 	     "ms_url": "https://dlt.incntre.iu.edu:9001"
 	    },
