@@ -19,8 +19,6 @@ my_host> cd /etc/pki/rpm-gpg
 my_host> wget http://www.data-logistics.org/yum/RPM-GPG-KEY-damsl-6
 my_host> wget http://www.data-logistics.org/yum/RPM-GPG-KEY-EPEL-6
 
-Install the DLT packages:
-my_host> yum install dlt
 ```
 
 ### Update repository
