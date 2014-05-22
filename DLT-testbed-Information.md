@@ -2,6 +2,11 @@
 * DLT Monitor page - http://dlt.incntre.iu.edu/monitor
 * DLT Lbone Lite - dlt.incntre.iu.edu (default port)
 
+### Install LORS tool
+Install the LORS tool from repository
+```
+my_host> yum install lors
+```
 ### Prerequisite
 ```
 mv ~/.xndrc ~/.xndrc_bk
