@@ -37,10 +37,6 @@ my_host> yum install dlt
  * Individual component installation and configuration instructions are below.
 
 ### IBP server
-#### Installing ibp server
-```
-my_host> yum install accre-ibp-server
-```
 #### Configure ibp.cfg
  * If you have an existing configuration file, replace /etc/ibp.cfg and start the ibp_server:
 ```
