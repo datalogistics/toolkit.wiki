@@ -158,6 +158,7 @@ my_host> tail -f /tmp/blipp.log
 ```
 
  * After a few minutes, the IBP depot service should be registered with UNIS and should appear on [monitor node](http://dlt.incntre.iu.edu/monitor/).
+ * Optionally one more check would be go https://dlt.incntre.iu.edu:9000/services. Find your IBP depot by its public ip.  
 
 ### UNIS (optional for local installations)
 #### Installation and configuration
