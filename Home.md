@@ -1,4 +1,4 @@
 Welcome to the toolkit wiki!
 
-* [Preliminary instructions on how to configure a DLT node](https://github.com/datalogistics/toolkit/wiki/DLT-Install)
-* [DLT-testbed-Information](https://github.com/datalogistics/toolkit/wiki/DLT-testbed-Information)
+* [Instructions on how to configure a DLT node](https://github.com/datalogistics/toolkit/wiki/DLT-Install)
+* [DLT-client-tools](https://github.com/datalogistics/toolkit/wiki/DLT-testbed-Information)
