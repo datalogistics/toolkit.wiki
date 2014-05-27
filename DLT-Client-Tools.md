@@ -33,7 +33,7 @@ Note: An .xnd file will be generated when you upload the file using lors_upload.
 ```
 lors-download
 ---------------------------------------------------------------------
-Syntax: ./lors_download -f <xnd_file_location> -o <file_name>
-Example: ./lors_download -f test_file.xnd -o test_file
+Syntax: lors_download -f <xnd_file_location> -o <file_name>
+Example: lors_download -f test_file.xnd -o test_file
 
 ```
