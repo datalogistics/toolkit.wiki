@@ -1,7 +1,3 @@
-### Important Links
-* DLT LBone Server - dlt.incntre.iu.edu (default port 6767)
-
-
 ### Install LORS tool
 Install the LORS tool from repository
 ```
@@ -18,6 +14,8 @@ my_host> lors_setup.sh
 ### LBone _lite_ server
 
 The LBone provides a list of depots known to the UNIS registration and topology service.  The LoRS client tools contact the LBone when uploading and downloading files.
+
+* DLT LBone Server - dlt.incntre.iu.edu (default port 6767)
 
 ### Using LoRS client tools
 
