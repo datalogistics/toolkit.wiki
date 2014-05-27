@@ -1,6 +1,5 @@
 ### Important Links
 * DLT Lbone Server - dlt.incntre.iu.edu (default port 6767)
-* DLT Monitor page - http://dlt.incntre.iu.edu/monitor
 
 
 ### Install LORS tool
@@ -38,7 +37,3 @@ Syntax: ./lors_download -f <xnd_file_location> -o <file_name>
 Example: ./lors_download -f test_file.xnd -o test_file
 
 ```
-
-
-### Monitoring:
-Monitoring helps us to determine the load across various depots in a web-based format. This page can be reached at [dlt.incntre.iu.edu/monitor](dlt.incntre.iu.edu/monitor) . When you upload or download, you will see spike in traffic for the given node.
