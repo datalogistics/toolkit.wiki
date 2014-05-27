@@ -1,5 +1,5 @@
 ### Important Links
-* DLT Lbone Server - dlt.incntre.iu.edu (default port 6767)
+* DLT LBone Server - dlt.incntre.iu.edu (default port 6767)
 
 
 ### Install LORS tool
