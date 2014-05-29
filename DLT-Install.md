@@ -1,8 +1,12 @@
 ### RPM install for CentOS 6
 
+* Install the yum-config-manager 
 ```
-# add the DAMSL and EPEL (for extra dependencies)
+sudo yum install yum-utils
+```
 
+* Add the DAMSL and EPEL (for extra dependencies)
+```
 Option #1:
 my_host> yum-config-manager --add-repo http://www.data-logistics.org/yum/damsl-centos-6.repo
 my_host> yum-config-manager --add-repo http://www.data-logistics.org/yum/epel-6.repo
