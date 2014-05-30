@@ -1,5 +1,7 @@
 ### RPM install for CentOS 6
 
+* Note: for further assistance, please email data-logistics@googlegroups.com
+
 * Install the yum-config-manager 
 ```
 sudo yum install yum-utils
