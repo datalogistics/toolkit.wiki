@@ -1,6 +1,6 @@
-### RPM install for CentOS 6
-
 * Note: for further assistance, please email data-logistics@googlegroups.com
+
+### RPM install for CentOS 6
 
 * Install the yum-config-manager 
 ```
