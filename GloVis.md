@@ -7,7 +7,7 @@ The optional LoRS View application is enabled by enabling the "Display map viewe
 ## LoDN Download Tool
 After selecting scene or set of scenes, clicking the "Add to Cart" button in the left panel will launch the LoDN Download Client app with the input file already selected.  Browse to the desired output file location and click "Download" to begin the download.  You can modify the number of connections or threads used to complete the transfer, choose to close the dialog box after the download completes or display the map viewer (see below) using options in the LoDN Client window.
 
-The Java donwload application is available as a stand alone application for Windows and OS X.  These applications can be used to download exnodes outside of a GloVis instance.  The ln_download executables are available [HERE](https://github.com/datalogistics/toolkit/wiki/Java-Client-Tools): 
+The Java donwload client tools are available as stand alone applications for Windows and OS X.  These applications can be used to download exnodes outside of a GloVis instance.  The client tools are available [HERE](https://github.com/datalogistics/toolkit/wiki/Java-Client-Tools)
 ## Notes
 The EODN Demo application has been constructed with a single Java applet providing both ImgViewer (the map viewer) the LN Download (the download facility.)   This means that terminating the download application also terminates the map viewer.  Should this happen, please refresh the website to reload the java applet.
 
