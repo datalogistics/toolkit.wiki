@@ -56,7 +56,7 @@ my_host> service ibp-server start
 my_host> ibp_configure.py --help
 ```
 
- * The script will walk you through a number of configuration options, with suggested dfaults, including:
+ * The script will walk you through a number of configuration options, with suggested defaults, including:
 1. IBP server settings
 2. UNIS registration with a BLiPP monitoring option
 3. Phoebus Gateway specification
