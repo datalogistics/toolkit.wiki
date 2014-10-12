@@ -84,7 +84,7 @@ my_host> yum install blipp
 
  * Start BLiPP:
 ```
-my_host> sudo blippd -c /etc/blipp_dlt.json &>/var/log/blipp.log &
+my_host> sudo blippd -c /etc/blipp_dlt.json 2>&1 | sudo tee /var/log/blipp.log >/dev/null &
 ```
  * Check that BLiPP has started correctly.
 ```
