@@ -56,15 +56,13 @@ my_host> service ibp-server start
 my_host> ibp_configure.py --help
 ```
 
- * Run without any arguments, the script will configure the depot as follows:
-  * DBs will be installed in /tmp/ibp_resources
-  * Max advertised storage size will be 8GB
-  * Log messages will be written to /var/log/ibp_server.log
+ * The script will walk you through a number of configuration options, with suggested dfaults, including:
+1. IBP server settings
+2. UNIS registration with a BLiPP monitoring option
+3. Phoebus Gateway specification
 
- * See the script usage output for more details
- * In addition, the ibp_configure.py script, as well as the ibp.cfg file, can be edited directly to create a more custom configuration.
- * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information
-
+ * Once the script completes, configuration files will be written to the filesystem and any existing files will be backed up with a .ibp_configure_save extension.
+ * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information on customizing the IBP server settings.
 
 **Verify running ibp_server**
  * Check log that it has started correctly by checking log at /var/log/ibp-server.log
@@ -72,87 +70,16 @@ my_host> ibp_configure.py --help
 ```
 my_host> get_version <interface_IP> <port_number>
 ```
+**Verify depot has registered with UNIS**
+ * With the UNIS configuration defaults, the ibp_server will register itself with UNIS automatically.  This makes the new depot instance discoverable within the DLT network and allows for status monitoring.
+ * TODO: link to status page
 
-### Configuring your depot to register with UNIS
-
- * The ibp_server may register to a global UNIS instance so we can track and advertise running depots.  The UNIS service is secured via SSL, so you will need to request a client certificate.
- * Email <ezkissel@indiana.edu> for access to these certificates files.
- * A UNIS instance for DLT is running at https://dlt.incntre.iu.edu:9000
- * Once ready, edit the ibp_configure.py script to set appropriate values for the following variables. 
-```
-# endpoint should start with https if ssl enabled at UNIS
-# otherwise should start with http
-UNIS_ENDPOINT = "https://dlt.incntre.iu.edu:9000"    
-UNIS_SSL_ENABLED = True
-UNIS_SSL_KEY = "/var/ssl/dlt-client.key"   # location of SSL key
-UNIS_SSL_CERT = "/var/ssl/dlt-client.crt"  # location of ssl certificate
-```
-
- * Re-run ibp_configure.py to update ibp.cfg and restart the service.
- * Alternatively, the UNIS configuration section can be copied into an existing ibp.cfg with appropriate values:
-```
-[unis]
-name = IBP Server
-type = ibp_server
-endpoint = https://dlt.incntre.iu.edu:9000
-protocol_name= ibp
-registration_interval = 120
-publicip = <your_machine_ip>
-publicport = <ibp_port>
-use_ssl = 1
-client_certfile=/var/ssl/dlt-client.crt
-client_keyfile=/var/ssl/dlt-client.key
-```
-
-### Running BLiPP to register depot status
- * Install BLiPP from repository.  This package is already available with the dlt install.
+### Running BLiPP to report network and IBP depot storage usage.
+ * Install BLiPP from repository if not already present.  This package is already included with the dlt install.
 ```
 my_host> yum install blipp
 ```
- * Create /etc/periscope/blipp_default.json as follows and replace IBP_SERVER_IP & IBP_SERVER_PORT with appropriate values.
-```
-{
-    "status": "ON",
-    "serviceType": "ps:tools:blipp",
-    "name": "blipp",
-    "ttl": 100000,
-    "location":{"institution": "DLT"},
-    "description": "BLiPP running on for DLT IBP Server",
-    "properties": {
-	"configurations": {
-	    "unis_url":"https://dlt.incntre.iu.edu:9000",
-	    "use_ssl": true,
-            "ssl_cert": "/var/ssl/dlt-client.crt",
-            "ssl_key": "/var/ssl/dlt-client.key",
-	    "ssl_cafile": "",
-	    "probe_defaults":
-	    {"collection_schedule":"builtins.simple",
-	     "schedule_params": {"every": 2},
-	     "reporting_params": 8,
-	     "collection_size":100000,
-	     "collection_ttl":1500000,
-	     "ms_url": "https://dlt.incntre.iu.edu:9001"
-	    },
-	    "probes":{
-                "net":{
-                    "probe_module": "net",
-                    "kwargs":{"unis_url": "https://dlt.incntre.iu.edu:9000"}
-                 },
-                "ibp_server": {
-                    "probe_module": "cmd_line_probe",
-                    "command": "get_version IBP_SERVER_IP IBP_SERVER_PORT",
-                    "regex": "Total resources.*Used:\\s+(?P<used>\\d+).*Free:\\s+(?P<free>\\d+).*",
-                    "eventTypes": {"used": "ps:tools:blipp:ibp_server:resource:usage:used",
-                        "free": "ps:tools:blipp:ibp_server:resource:usage:free"}
-                }
-	    }
-	},
-	"summary": {
-	    "metadata": []
-	}
-    }
-}
-```
+ * The ibp_configure.py script outlined above will create a BliPP configuration file if desired.  Select 'Y' when prompted.  When BLiPP monitoring is selected, the config file will be written to /etc/blipp_dlt.json by default.
 
  * Start BLiPP:
 ```
@@ -162,9 +89,7 @@ my_host> sudo blippd -c /etc/periscope/blipp_default.json &>/tmp/blipp.log &
 ```
 my_host> tail -f /tmp/blipp.log
 ```
-
- * After a few minutes, the IBP depot service should be registered with UNIS and should appear on [monitor node](http://dlt.incntre.iu.edu/monitor/).
- * Optionally one more check would be go https://dlt.incntre.iu.edu:9000/services. Find your IBP depot by its public ip.  
+ * TODO: add link to status page.
 
 ### UNIS (optional for local installations)
 #### Installation and configuration
