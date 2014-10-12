@@ -62,7 +62,7 @@ my_host> ibp_configure.py --help
 3. Phoebus Gateway specification
 
  * Once the script completes, configuration files will be written to the filesystem and any existing files will be backed up with a .ibp_configure_save extension.
- * The UNIS registration section includes SSL configuration as the global DLT UNIS instance requires SSL client keys to perform queries.  The default settings point to a certificate and key pair that are installed along with the RPM.  Adjust these settings as necessary if you have different SSL requirements or are registering to a different UNIS service.
+ * The UNIS registration section includes SSL configuration as the global DLT UNIS instance requires that clients present valid certificates to perform queries.  The default settings point to a certificate and key pair that are installed along with the RPM.  Adjust these settings as necessary if you have different SSL requirements or are registering to a different UNIS service.
  * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information on customizing the IBP server settings.
 
 **Verify running ibp_server**
