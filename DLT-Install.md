@@ -62,6 +62,7 @@ my_host> ibp_configure.py --help
 3. Phoebus Gateway specification
 
  * Once the script completes, configuration files will be written to the filesystem and any existing files will be backed up with a .ibp_configure_save extension.
+ * The UNIS registration section includes SSL configuration as the global DLT UNIS instance requires SSL client keys to perform queries.  The default settings point to a certificate and key pair that are installed along with the RPM.  Adjust these settings as necessary if you have different SSL requirements or are registering to a different UNIS service.
  * Consult [IBP server configuration guide](https://github.com/datalogistics/ibp_server/blob/master/README) for more information on customizing the IBP server settings.
 
 **Verify running ibp_server**
@@ -75,19 +76,19 @@ my_host> get_version <interface_IP> <port_number>
  * TODO: link to status page
 
 ### Running BLiPP to report network and IBP depot storage usage.
- * Install BLiPP from repository if not already present.  This package is already included with the dlt install.
+ * Install BLiPP from repository if not already present.  This package is included with the DLT meta-package install.
 ```
 my_host> yum install blipp
 ```
- * The ibp_configure.py script outlined above will create a BliPP configuration file if desired.  Select 'Y' when prompted.  When BLiPP monitoring is selected, the config file will be written to /etc/blipp_dlt.json by default.
+ * The ibp_configure.py script described above will create a BliPP configuration file if desired.  Select 'Y' when prompted.  When BLiPP monitoring is selected, a config file will be written to /etc/blipp_dlt.json by default.
 
  * Start BLiPP:
 ```
-my_host> sudo blippd -c /etc/periscope/blipp_default.json &>/tmp/blipp.log &
+my_host> sudo blippd -c /etc/blipp_dlt.json &>/var/log/blipp.log &
 ```
  * Check that BLiPP has started correctly.
 ```
-my_host> tail -f /tmp/blipp.log
+my_host> tail -f /var/log/blipp.log
 ```
  * TODO: add link to status page.
 
