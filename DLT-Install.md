@@ -90,7 +90,9 @@ my_host> sudo blippd -c /etc/blipp_dlt.json 2>&1 | sudo tee /var/log/blipp.log >
 ```
 my_host> tail -f /var/log/blipp.log
 ```
- * TODO: add link to status page.
+ * Check status of new depot here:
+
+http://dlt.incntre.iu.edu:42424/depots
 
 ### UNIS (optional for local installations)
 #### Installation and configuration
