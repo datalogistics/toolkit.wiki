@@ -91,7 +91,7 @@ my_host> tail -f /var/log/blipp.log
 ```
  * Check status of new depot here:
 
-http://dlt.incntre.iu.edu:42424/depots
+http://dlt.incntre.iu.edu
 
 ### UNIS (optional for local installations)
 #### Installation and configuration
