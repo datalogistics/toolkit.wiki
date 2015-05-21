@@ -72,7 +72,7 @@ my_host> ibp_configure.py --help
 my_host> get_version <interface_IP> <port_number>
 ```
 **Verify depot has registered with UNIS**
- * With the UNIS configuration defaults, the ibp_server will register itself with UNIS automatically.  This makes the new depot instance discoverable within the DLT network and allows for status monitoring: http://dlt.incntre.iu.edu:42424/depots
+ * With the UNIS configuration defaults, the ibp_server will register itself with UNIS automatically.  This makes the new depot instance discoverable within the DLT network and allows for status monitoring: http://dlt.incntre.iu.edu/status
 
 ### Running BLiPP to report network and IBP depot storage usage.
  * Install BLiPP from repository if not already present.  This package is included with the DLT meta-package install.
