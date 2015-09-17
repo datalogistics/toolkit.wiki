@@ -63,11 +63,11 @@ my_host> get_version <interface_IP> <port_number>
 ```
 my_host> yum install blipp
 ```
- * The ibp_configure.py script described above will create a BliPP configuration file if desired.  Select 'Y' when prompted.  When BLiPP monitoring is selected, a config file will be written to /etc/blipp_dlt.json by default.
+ * The ibp_configure.py script described above will create a BliPP configuration file if desired.  Select 'Y' when prompted.  When BLiPP monitoring is selected, a config file will be written to /etc/periscope/blipp_dlt.json by default.
 
  * Start BLiPP:
 ```
-my_host> sudo blippd -c /etc/blipp_dlt.json 2>&1 | sudo tee /var/log/blipp.log >/dev/null &
+my_host> sudo service blippd start
 ```
  * Check that BLiPP has started correctly.
 ```
@@ -75,7 +75,7 @@ my_host> tail -f /var/log/blipp.log
 ```
  * Check status of new depot here:
 
-http://dlt.incntre.iu.edu
+http://dlt.crest.iu.edu
 
 ### UNIS (optional for local installations)
 #### Installation and configuration
