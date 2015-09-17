@@ -1,29 +1,13 @@
 * Note: for further assistance, please email data-logistics@googlegroups.com
 
-### RPM install for CentOS 6
+### RPM install for CentOS 7
 
 * Install the yum-config-manager 
-```
-sudo yum install yum-utils
-```
 
-* Add the DAMSL and EPEL (for extra dependencies)
+* Add the Data Logistics and EPEL repositories (for extra dependencies)
 ```
-Option #1:
-my_host> yum-config-manager --add-repo http://www.data-logistics.org/yum/damsl-centos-6.repo
-my_host> yum-config-manager --add-repo http://www.data-logistics.org/yum/epel-6.repo
-my_host> rpm --import http://www.data-logistics.org/yum/RPM-GPG-KEY-damsl-6
-my_host> rpm --import http://www.data-logistics.org/yum/RPM-GPG-KEY-EPEL-6
-my_host> yum check-update
-
-Option #2
-my_host> cd /etc/yum.repos.d
-my_host> wget http://www.data-logistics.org/yum/damsl-centos-6.repo
-my_host> wget http://www.data-logistics.org/yum/epel-6.repo
-
-my_host> cd /etc/pki/rpm-gpg
-my_host> wget http://www.data-logistics.org/yum/RPM-GPG-KEY-damsl-6
-my_host> wget http://www.data-logistics.org/yum/RPM-GPG-KEY-EPEL-6
+su -c 'rpm -Uvh http://data-logistics.org/yum/data-logistics-release-1-0.noarch.rpm'
+su -c 'rpm -Uvh http://download.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-5.noarch.rpm'
 
 ```
 
