@@ -2,8 +2,6 @@
 
 ### RPM install for CentOS 7
 
-* Install the yum-config-manager 
-
 * Add the Data Logistics and EPEL repositories (for extra dependencies)
 ```
 su -c 'rpm -Uvh http://data-logistics.org/yum/data-logistics-release-1-0.noarch.rpm'
