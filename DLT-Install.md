@@ -69,7 +69,7 @@ my_host> sudo service blippd start
 ```
  * Check that BLiPP has started correctly.
 ```
-my_host> tail -f /var/log/blipp.log
+my_host> tail -f /var/log/blippd.log
 ```
  * Check status of new depot here:
 
