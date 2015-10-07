@@ -54,7 +54,7 @@ my_host> ibp_configure.py --help
 my_host> get_version <interface_IP> <port_number>
 ```
 **Verify depot has registered with UNIS**
- * With the UNIS configuration defaults, the ibp_server will register itself with UNIS automatically.  This makes the new depot instance discoverable within the DLT network and allows for status monitoring: http://dlt.incntre.iu.edu/status
+ * With the UNIS configuration defaults, the ibp_server will register itself with UNIS automatically.  This makes the new depot instance discoverable within the DLT network and allows for status monitoring: http://dlt.crest.iu.edu/status
 
 ### Running BLiPP to report network and IBP depot storage usage.
  * Install BLiPP from repository if not already present.  This package is included with the DLT meta-package install.
@@ -79,4 +79,4 @@ http://dlt.crest.iu.edu
 #### Installation and configuration
 Refer [Installation & configuration guide] (https://github.com/periscope-ps/unis/blob/master/README.org). Refer [SSL configuration tutorial](https://github.com/periscope-ps/unis/wiki/How-to-create-test-certificates-for-ssl-enabled-UNIS) to enable SSL on UNIS.
 #### Access SSL enabled UNIS
-In order to access UNIS when protected by SSL, you need to install UNIS CA generated client certificate. Most of the modern browser, now, understand PKCS format. Obtain dlt-client.pfx file from dlt mailing list and import in your browser. Now try to access https://dlt.incntre.iu.edu:9000/
+In order to access UNIS when protected by SSL, you need to install UNIS CA generated client certificate. Most of the modern browser, now, understand PKCS format. Obtain dlt-client.pfx file from dlt mailing list and import in your browser. Now try to access https://dlt.crest.iu.edu:9000/
