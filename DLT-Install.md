@@ -9,6 +9,16 @@ su -c 'rpm -Uvh http://download.fedoraproject.org/pub/epel/7/x86_64/e/epel-relea
 
 ```
 
+### RPM install for CentOS 6
+
+* Add the Data Logistics and EPEL repositories (for extra dependencies)
+```
+su -c 'rpm -Uvh http://data-logistics.org/yum/data-logistics-release-1-0.noarch.rpm'
+su -c 'rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm'
+
+```
+
+
 ### Update repository
 In case you already have this repository installed, make sure that your repository cache is up to date.
 ```
