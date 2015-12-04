@@ -1,5 +1,4 @@
-## Dlt tools meant for downloading from eodn
-
+## Dlt tools meant for downloading eodn files
 ### Installation
 
     yum install dlt-tools
